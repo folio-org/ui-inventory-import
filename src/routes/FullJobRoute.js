@@ -51,6 +51,10 @@ FullJobRoute.manifest = Object.freeze({
     type: 'okapi',
     path: 'inventory-import/failed-records?query=importJobId=:{recId}',
   },
+  metrics: {
+    type: 'okapi',
+    path: 'inventory-import/metrics?query=importJobId=:{recId}',
+  },
   pause: {
     type: 'okapi',
     path: (_qp, _pc, res) => {
