@@ -14,3 +14,20 @@
 .status_INTERRUPTED, .status_PAUSED { color: #c80; }
 
 /* Other statuses do not appear in colour: OK NEW FINISHED KILLED SHUTDOWN */
+
+.metricsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.metricsTable th,
+.metricsTable td {
+    border: 1px solid #ddd;
+    padding: 0.25em 0.5em;
+}
+
+.metricsTable thead th,
+.metricsTable thead td {
+    background-color: #f5f5f5;
+    text-align: left;
+}
