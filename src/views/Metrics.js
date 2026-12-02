@@ -34,7 +34,7 @@ const Metrics = ({ metrics }) => {
   const renderRow = (caption, values) => {
     return (
       <tr>
-        <td>{intl.formatMessage({ id: `ui-inventory-import.metrics.${caption}` })}</td>
+        <th scope="row">{intl.formatMessage({ id: `ui-inventory-import.metrics.${caption}` })}</th>
         <td>{values[0]}</td>
         <td>{values[1]}</td>
         <td>{values[2]}</td>
@@ -57,9 +57,9 @@ const Metrics = ({ metrics }) => {
       <thead>
         <tr>
           <td />
-          <th>{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.instances' })}</th>
-          <th>{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.holdings' })}</th>
-          <th>{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.items' })}</th>
+          <th scope="col">{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.instances' })}</th>
+          <th scope="col">{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.holdings' })}</th>
+          <th scope="col">{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.items' })}</th>
         </tr>
       </thead>
       <tbody>

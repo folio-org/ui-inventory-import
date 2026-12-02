@@ -32,3 +32,8 @@
     background-color: #f5f5f5;
     text-align: left;
 }
+
+.metricsTable tbody th {
+    font-weight: normal;
+    text-align: left;
+}

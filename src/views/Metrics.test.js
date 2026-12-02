@@ -3,7 +3,11 @@ import { render, screen, within } from '@folio/jest-config-stripes/testing-libra
 import Metrics from './Metrics';
 import metrics from '../../test/jest/data/metrics';
 
-const cellTexts = (row) => within(row).getAllByRole('cell').map(cell => cell.textContent);
+// The first cell of each body row is a row header (<th scope="row">), the rest are data cells
+const cellTexts = (row) => [
+  within(row).getByRole('rowheader'),
+  ...within(row).getAllByRole('cell'),
+].map(cell => cell.textContent);
 
 const rowFor = (caption) => screen.getByText(`ui-inventory-import.metrics.${caption}`).closest('tr');
 
@@ -21,6 +25,18 @@ describe('Metrics', () => {
       'ui-inventory-import.metrics.column.holdings',
       'ui-inventory-import.metrics.column.items',
     ]);
+  });
+
+  it('marks up headers with scope so screen readers can associate them with values', () => {
+    render(<Metrics metrics={metrics} />);
+    for (const header of screen.getAllByRole('columnheader')) {
+      expect(header).toHaveAttribute('scope', 'col');
+    }
+    const rowHeaders = screen.getAllByRole('rowheader');
+    expect(rowHeaders).toHaveLength(6);
+    for (const header of rowHeaders) {
+      expect(header).toHaveAttribute('scope', 'row');
+    }
   });
 
   it('renders the rows in the expected order', () => {
