@@ -30,7 +30,7 @@
       }
     ],
     "okapiInterfaces": {
-      "inventory-import": "1.0"
+      "inventory-import": "1.1"
     },
     "optionalOkapiInterfaces": {},
     "permissionSets": [
@@ -63,6 +63,7 @@
           "inventory-update.import.transformations.item.get",
           "inventory-update.import.channels.collection.get",
           "inventory-update.import.channels.item.get",
+          "inventory-update.import.metrics.item.get",
           "mod-settings.global.read.mod-inventory-update"
         ],
         "visible": true
@@ -133,7 +134,8 @@
           "inventory-update.import.import-jobs.item.get",
           "inventory-update.import.job-logs.collection.get",
           "inventory-update.import.failed-records.collection.get",
-          "inventory-update.import.failed-records.item.get"
+          "inventory-update.import.failed-records.item.get",
+          "inventory-update.import.metrics.item.get"
         ],
         "visible": true
       },
