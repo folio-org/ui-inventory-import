@@ -206,7 +206,7 @@ const FullChannel = ({ defaultWidth, resources, mutator, match, deleteRecord }) 
         />
         <CKV rec={rec} tag="fileInProcess" xs={8} />
       </Row>
-      <Metrics metrics={resources.metrics.records[0]} />
+      <Metrics metrics={resources.metrics?.records?.[0]} />
       {stripes.config.showDevInfo &&
         <Accordion
           id="channel-section-devinfo"

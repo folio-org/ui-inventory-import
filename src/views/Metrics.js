@@ -1,12 +1,18 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
+import { Loading } from '@folio/stripes/components';
 import css from './Styles.css';
 
 const Metrics = ({ metrics }) => {
   const intl = useIntl();
 
+  // Metrics are fetched separately from the job or channel, so may not have arrived yet
+  if (!metrics) return <Loading />;
+
   const addMetricsAcrossOp = (metric, status) => {
-    return Object.keys(metric).map(op => metric[op][status]).reduce((a, b) => a + b, 0);
+    // A record type may be absent altogether, e.g. if no items have been processed.
+    // A status may also be missing from an operation; treat it as zero so the sum is not NaN.
+    return Object.keys(metric ?? {}).map(op => metric[op][status] ?? 0).reduce((a, b) => a + b, 0);
   };
 
   const makeRow = (op, status) => {
@@ -17,7 +23,9 @@ const Metrics = ({ metrics }) => {
       if (op === '*') {
         values.push(addMetricsAcrossOp(metrics.metrics[type], status));
       } else {
-        values.push(metrics.metrics[type]?.[op]?.[status]);
+        // The record type, operation or status may be missing; that means nothing happened, so
+        // show zero, which also keeps the "incoming" total from becoming NaN.
+        values.push(metrics.metrics[type]?.[op]?.[status] ?? 0);
       }
     }
     return values;
@@ -49,9 +57,9 @@ const Metrics = ({ metrics }) => {
       <thead>
         <tr>
           <td />
-          <th>Instance</th>
-          <th>Holdings</th>
-          <th>Items</th>
+          <th>{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.instances' })}</th>
+          <th>{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.holdings' })}</th>
+          <th>{intl.formatMessage({ id: 'ui-inventory-import.metrics.column.items' })}</th>
         </tr>
       </thead>
       <tbody>
