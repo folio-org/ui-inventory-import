@@ -194,7 +194,6 @@ const FullJob = (props) => {
             </p>
           )}
           <Metrics metrics={data.metrics} />
-          <br />
           <Row>
             <Col xs={6}>
               <KeyValue

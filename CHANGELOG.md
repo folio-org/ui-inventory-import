@@ -15,6 +15,7 @@
 * [UIINIMP-56](https://folio-org.atlassian.net/browse/UIINIMP-56) Specific permission for upload of files.
 * [UIINIMP-74](https://folio-org.atlassian.net/browse/UIINIMP-74) Change wording for "tag" help-text when editing a channel.
 * [UIINIMP-47](https://folio-org.atlassian.net/browse/UIINIMP-47) Search-pane filters use `index` translation tags, consistent with the index dropdown.
+* [UIINIMP-40](https://folio-org.atlassian.net/browse/UIINIMP-40) Show metrics table on Job and Channel pages.
 
 ## [4.1.2](https://github.com/folio-org/ui-inventory-import/tree/v4.1.2) (2026-06-01)
 
