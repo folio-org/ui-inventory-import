@@ -7,7 +7,11 @@ import FullChannel from '../views/FullChannel';
 const FullChannelRoute = (props) => {
   const deleteRecord = () => props.mutator.channel.DELETE({ id: props.match.params.recId });
 
-  return <FullChannel {...props} defaultWidth="fill" deleteRecord={deleteRecord} />;
+  return <FullChannel
+    {...props}
+    defaultWidth="fill"
+    deleteRecord={deleteRecord}
+  />;
 };
 
 
@@ -17,6 +21,10 @@ FullChannelRoute.manifest = Object.freeze({
     type: 'okapi',
     path: 'inventory-import/channels/:{recId}',
     shouldRefresh: () => false,
+  },
+  metrics: {
+    type: 'okapi',
+    path: 'inventory-import/metrics?channelId=:{recId}',
   },
   transformationPipeline: {
     type: 'okapi',

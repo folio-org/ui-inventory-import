@@ -14,6 +14,7 @@ const FullJobRoute = ({ resources, mutator }) => {
       data={{
         record: resources.job.records[0],
         transformationPipeline: resources.transformationPipeline.records[0],
+        metrics: resources.metrics.records[0],
         failedRecords: resources.failedRecords.records[0],
         logs: resources.logs.records[0],
       }}
@@ -50,6 +51,10 @@ FullJobRoute.manifest = Object.freeze({
   failedRecords: {
     type: 'okapi',
     path: 'inventory-import/failed-records?query=importJobId=:{recId}',
+  },
+  metrics: {
+    type: 'okapi',
+    path: 'inventory-import/metrics?jobId=:{recId}',
   },
   pause: {
     type: 'okapi',

@@ -8,6 +8,7 @@ import fullJob from '../../test/jest/data/fullJob';
 import transformation from '../../test/jest/data/transformation';
 import failedRecords from '../../test/jest/data/failedRecords';
 import logs from '../../test/jest/data/logs';
+import metrics from '../../test/jest/data/metrics';
 
 
 const renderFullJobRoute = (jobResource) => {
@@ -31,6 +32,9 @@ const renderFullJobRoute = (jobResource) => {
             },
             logs: {
               records: logs,
+            },
+            metrics: {
+              records: [metrics],
             },
           }}
           mutator={{
@@ -80,6 +84,14 @@ describe('Full job route', () => {
       const kvRoot = screen.getByText(`ui-inventory-import.jobs.field.${name}`).closest('.kvRoot');
       expect(kvRoot.querySelector('[data-test-kv-value]')).toHaveTextContent(value);
     }
+
+    // Metrics table is rendered
+    const createdRow = screen.getByText('ui-inventory-import.metrics.created').closest('tr');
+    expect(createdRow).toHaveTextContent('ui-inventory-import.metrics.created102030');
+  });
+
+  it('metrics manifest path selects metrics for this job', () => {
+    expect(RawFullJobRoute.manifest.metrics.path).toBe('inventory-import/metrics?jobId=:{recId}');
   });
 });
 

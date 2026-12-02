@@ -6,6 +6,7 @@ import withIntlConfiguration from '../../test/jest/util/withIntlConfiguration';
 import FullChannelRoute, { FullChannelRoute as RawFullChannelRoute } from './FullChannelRoute';
 import fullChannelData from '../../test/jest/data/fullChannel';
 import transformationData from '../../test/jest/data/transformation';
+import metrics from '../../test/jest/data/metrics';
 
 
 const deleteChannel = jest.fn(() => {
@@ -26,7 +27,10 @@ const renderFullChannelRoute = (channelResource) => {
             channel: channelResource,
             transformationPipeline: {
               records: [transformationData],
-            }
+            },
+            metrics: {
+              records: [metrics],
+            },
           }}
           mutator={{
             query: {
@@ -92,6 +96,11 @@ describe('Full channel route', () => {
       }
     });
     expect(path).toBe('inventory-import/transformations/12345');
+
+    // Metrics table is rendered
+    const createdRow = screen.getByText('ui-inventory-import.metrics.created').closest('tr');
+    expect(createdRow).toHaveTextContent('ui-inventory-import.metrics.created102030');
+    expect(RawFullChannelRoute.manifest.metrics.path).toBe('inventory-import/metrics?channelId=:{recId}');
 
     // Pull down Actions menu and delete the current channel
     const absentConfirmButton = screen.queryByText('ui-inventory-import.op.delete.confirm');

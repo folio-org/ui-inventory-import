@@ -8,6 +8,7 @@ import { AppIcon, TitleManager, CalloutContext } from '@folio/stripes/core';
 import formatDateTime from '../util/formatDateTime';
 import useDurationFormatter from '../util/useDurationFormatter';
 import ChannelLogFailedRecords from './ChannelLog/ChannelLogFailedRecords';
+import Metrics from './Metrics';
 import css from './Styles.css';
 import packageInfo from '../../package';
 
@@ -192,6 +193,7 @@ const FullJob = (props) => {
               )}
             </p>
           )}
+          <Metrics metrics={data.metrics} />
           <Row>
             <Col xs={6}>
               <KeyValue

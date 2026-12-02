@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { render, screen, fireEvent, waitFor } from '@folio/jest-config-stripes/testing-library/react';
 import { CalloutContext } from '@folio/stripes/core';
 import FullJob from './FullJob';
+import metrics from '../../test/jest/data/metrics';
 
 jest.mock('../util/formatDateTime', () => jest.fn(() => 'formatted-date'));
 
@@ -31,6 +32,7 @@ const baseProps = {
     transformationPipeline: { id: 'tp1', name: 'Pipeline 1' },
     logs: { totalRecords: 0, logLines: [] },
     failedRecords: {},
+    metrics,
   },
   handlers: {
     onClose: jest.fn(),
@@ -169,6 +171,21 @@ describe('FullJob', () => {
     });
 
     expect(errorResponse.text).toHaveBeenCalled();
+  });
+
+  it('renders the metrics table', () => {
+    renderComponent(baseProps);
+    expect(screen.getByRole('table')).toHaveClass('metricsTable');
+    expect(screen.getByText('ui-inventory-import.metrics.created')).toBeInTheDocument();
+  });
+
+  it('renders without crashing when metrics have not arrived', () => {
+    renderComponent({
+      ...baseProps,
+      data: { ...baseProps.data, metrics: undefined },
+    });
+    expect(screen.getByText('Test Channel')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 
   it('passes onClose handler into Pane', () => {

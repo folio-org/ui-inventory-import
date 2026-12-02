@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "INSTANCE": {
+      "CREATE": { "COMPLETED": 10, "FAILED": 1, "SKIPPED": 0 },
+      "UPDATE": { "COMPLETED": 5, "FAILED": 2, "SKIPPED": 0 },
+      "DELETE": { "COMPLETED": 3, "FAILED": 0, "SKIPPED": 4 }
+    },
+    "HOLDINGS_RECORD": {
+      "CREATE": { "COMPLETED": 20, "FAILED": 3, "SKIPPED": 0 },
+      "UPDATE": { "COMPLETED": 7, "FAILED": 0, "SKIPPED": 0 },
+      "DELETE": { "COMPLETED": 2, "FAILED": 1, "SKIPPED": 6 }
+    },
+    "ITEM": {
+      "CREATE": { "COMPLETED": 30, "FAILED": 0, "SKIPPED": 0 },
+      "UPDATE": { "COMPLETED": 9, "FAILED": 4, "SKIPPED": 0 },
+      "DELETE": { "COMPLETED": 1, "FAILED": 0, "SKIPPED": 8 }
+    },
+    "INSTANCE_RELATIONSHIP": {
+      "CREATE": { "COMPLETED": 999, "FAILED": 999, "SKIPPED": 999 }
+    }
+  }
+}

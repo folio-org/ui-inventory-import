@@ -6,6 +6,7 @@ import { Loading, Pane, Row, NoValue, Accordion, Button, Icon, ConfirmationModal
 import { FileUploader } from '@folio/stripes-data-transfer-components';
 import formatDateTime from '../util/formatDateTime';
 import { RCKV, CKV } from '../components/CKV';
+import Metrics from './Metrics';
 
 
 const onDrop = (acceptedFiles, recId, channelName, okapiKy, callout, setUploading) => {
@@ -205,6 +206,7 @@ const FullChannel = ({ defaultWidth, resources, mutator, match, deleteRecord }) 
         />
         <CKV rec={rec} tag="fileInProcess" xs={8} />
       </Row>
+      <Metrics metrics={resources.metrics?.records?.[0]} />
       {stripes.config.showDevInfo &&
         <Accordion
           id="channel-section-devinfo"

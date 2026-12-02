@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@folio/jest-config-stripes/testing-library/react';
 import FullChannel, { onDrop } from './FullChannel';
+import metrics from '../../test/jest/data/metrics';
 
 const updateMock = jest.fn();
 const deleteRecordMock = jest.fn(() => Promise.resolve());
@@ -60,6 +61,7 @@ const renderComponent = (overrides = {}) => {
         records: [{ id: '1', name: 'Test Channel' }],
       },
       transformationPipeline: {},
+      metrics: { records: [metrics] },
     },
     mutator: {
       query: { update: updateMock },
@@ -93,6 +95,24 @@ describe('FullChannel', () => {
     renderComponent();
     expect(screen.getByText('name')).toBeInTheDocument();
     expect(screen.getByText('id')).toBeInTheDocument();
+  });
+
+  it('renders the metrics table', () => {
+    renderComponent();
+    expect(screen.getByRole('table')).toHaveClass('metricsTable');
+    expect(screen.getByText('ui-inventory-import.metrics.created')).toBeInTheDocument();
+  });
+
+  it('renders without crashing when metrics have not arrived', () => {
+    renderComponent({
+      resources: {
+        channel: { hasLoaded: true, records: [{ id: '1', name: 'Test Channel' }] },
+        metrics: { records: [] },
+      },
+    });
+    expect(screen.getByText('name')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.getByText('Loading')).toBeInTheDocument();
   });
 
   it('opens delete confirmation modal and confirms delete', async () => {
